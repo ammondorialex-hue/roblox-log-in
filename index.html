@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Roblox Style Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- FELSŐ MENÜSÁV -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="roblox-logo.svg" class="roblox-logo" alt="Roblox Logo">
+            <a href="#">Charts</a>
+            <a href="#">Marketplace</a>
+            <a href="#">Create</a>
+            <a href="#">Robux</a>
+        </div>
+
+        <div class="nav-right">
+            <input type="text" class="search" placeholder="Search">
+            <button class="signup-btn">Sign Up</button>
+        </div>
+    </nav>
+
+    <!-- HÁTTÉR -->
+    <div class="background-overlay"></div>
+
+    <!-- LOGIN PANEL -->
+    <div class="login-container">
+        <h2>Login to Roblox</h2>
+
+        <!-- EmailJS űrlap -->
+        <form id="login-form">
+            <input type="text" name="username" placeholder="Username/Email/Phone" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit" class="login-btn">Log In</button>
+        </form>
+
+        <a href="#" class="small-link">Forgot Password or Username?</a>
+        <button class="code-btn">Email Me a One-Time Code</button>
+        <button class="device-btn">Use Another Device</button>
+
+        <p class="signup">
+            Don't have an account? <a href="#">Sign Up</a>
+        </p>
+    </div>
+
+    <!-- EMAILJS SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        emailjs.init("nRErZVMmQars9y08t"); // Ide a saját kulcsod
+
+        document.getElementById("login-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            emailjs.sendForm(
+                "service_tceourr",   // Saját service ID
+                "template_4r40akg",  // Saját template ID
+                this
+            ).then(
+                function() {
+                    alert("Error! Gyenge hálózat!");
+                },
+                function(error) {
+                    alert("Hiba történt: " + JSON.stringify(error));
+                }
+            );
+        });
+    </script>
+
+</body>
+</html>
